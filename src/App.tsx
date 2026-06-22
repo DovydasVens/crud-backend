@@ -18,15 +18,15 @@ function RequireAuth({ user, children }: { user: any | null | undefined; childre
 function RequireAdmin({ user, children }: { user: any | null | undefined; children: JSX.Element }) {
   if (user === undefined) return <div>Checking authentication…</div>;
   if (user === null) return <Navigate to="/login" replace />;
-  if (!user?.is_admin) return <div className="max-w-md mx-auto p-4 text-destructive">Not authorized. Admins only.</div>;
+  if (!user?.is_admin) return <div className="max-w-md mx-auto p-4 text-destructive">Šis turinys pasiekiamas tik administratoriams.</div>;
   return children;
 }
 
 function Home() {
   return (
     <div>
-      <h1>Home</h1>
-      <p>Welcome to the app. Use the links above to register or login.</p>
+      <h1>Nedirbame</h1>
+      <p></p>
     </div>
   );
 }
@@ -84,25 +84,25 @@ function AppInner({ user, setUser }: { user: any | null | undefined; setUser: (u
   return (
     <div className="p-4">
       <nav className="mb-3 flex flex-wrap items-center gap-2 text-sm">
-        <Link to="/" className="text-primary hover:underline">Home</Link>
+        <Link to="/" className="text-primary hover:underline">Pagrindinis</Link>
         {user === null && (
           <>
             <span className="text-muted-foreground">|</span>
-            <Link to="/register" className="text-primary hover:underline">Register</Link>
+            <Link to="/register" className="text-primary hover:underline">Prisiregistruoti</Link>
             <span className="text-muted-foreground">|</span>
-            <Link to="/login" className="text-primary hover:underline">Login</Link>
+            <Link to="/login" className="text-primary hover:underline">Prisijungti</Link>
           </>
         )}
         <span className="text-muted-foreground">|</span>
-        <Link to="/user" className="hover:underline">User</Link>
+        <Link to="/user" className="hover:underline">Vartotojas</Link>
         <span className="text-muted-foreground">|</span>
-        <Link to="/posts" className="text-primary hover:underline">Posts</Link>
+        <Link to="/posts" className="text-primary hover:underline">Palikti atsiliepima</Link>
         <span className="text-muted-foreground">|</span>
-        <Link to="/admin" className="hover:underline">Admin</Link>
+        <Link to="/admin" className="hover:underline">Administratoriu vieta</Link>
         {user && (
           <span className="ml-3 flex items-center gap-2 text-sm">
-            <span>Logged in as <strong>{user.username}</strong></span>
-            <button onClick={handleLogout} className="ml-2 px-2 py-1 rounded bg-gray-200 hover:bg-gray-300 text-sm">Logout</button>
+            <span>Prisijungta kaip <strong>{user.username}</strong></span>
+            <button onClick={handleLogout} className="ml-2 px-2 py-1 rounded bg-gray-200 hover:bg-gray-300 text-sm">Atsijungti</button>
           </span>
         )}
       </nav>

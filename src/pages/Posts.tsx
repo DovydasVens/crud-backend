@@ -1,4 +1,7 @@
 import { useState } from "react";
+import { me as apiMe, logout as apiLogout, getToken, setToken } from "@/lib/clientAuth";
+import { BrowserRouter, Routes, Route, Link, Navigate, useNavigate } from "react-router-dom";
+
 
 export default function App() {
   const [input, setInput] = useState("");
@@ -9,7 +12,7 @@ export default function App() {
     e.preventDefault();
 
     if (input.trim() === "") {
-      setMsg("Post cannot be blank");
+      setMsg("Atsiliepimas negali būtu tuščias");
       return;
     }
 
@@ -17,6 +20,7 @@ export default function App() {
     setPosts([...posts, input]);
     setInput("");
   };
+
 
   const deletePost = (index: number) => {
     setPosts(posts.filter((_, i) => i !== index));
@@ -36,10 +40,10 @@ export default function App() {
       }}
     >
 
-      <div style={{ gap: "40px" }}>
+      <div style={{ gap: "40px"}}>
         <div>
           <form onSubmit={handleSubmit}>
-            <label>Write your post here</label>
+            <label>Palikite atsiliepimą</label>
 
             <br />
 
@@ -69,7 +73,7 @@ export default function App() {
                 cursor: "pointer",
               }}
             >
-              Post
+              Palikti
             </button>
           </form>
         </div>
@@ -104,7 +108,7 @@ export default function App() {
                   cursor: "pointer",
                 }}
               >
-                Edit
+                Redaguoti
               </button>
 
               <button
@@ -117,7 +121,7 @@ export default function App() {
                   cursor: "pointer",
                 }}
               >
-                Delete
+                Ištrinti komentara
               </button>
             </div>
           ))}

@@ -5,17 +5,17 @@ export function AdminPage({ user, onLogout }: { user: any; onLogout?: () => void
   if (!user?.is_admin) {
     return (
       <div className="max-w-md mx-auto p-4">
-        <h2 className="text-2xl font-semibold">Admin Area</h2>
-        <p className="text-destructive">Not authorized. Admins only.</p>
+        <h2 className="text-2xl font-semibold">Administratoriu vieta</h2>
+        <p className="text-destructive">Šis turinys pasiekiamas tik administratoriams.</p>
       </div>
     );
   }
 
   return (
     <div className="max-w-md mx-auto p-4">
-      <h2 className="text-2xl font-semibold">Admin Area</h2>
-      <p className="mt-2">Welcome, admin <strong>{user?.username}</strong>.</p>
-      <p>This is protected admin content.</p>
+      <h2 className="text-2xl font-semibold">Administratoriu vieta</h2>
+      <p className="mt-2">Sveiki administratoriau <strong>{user?.username}</strong>.</p>
+      <p></p>
       <div className="mt-4">
         <Button variant="destructive" onClick={() => onLogout && onLogout()}>
           Logout

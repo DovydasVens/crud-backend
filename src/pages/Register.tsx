@@ -32,27 +32,27 @@ export function Register({ onAuth }: { onAuth?: (user: any, token: string) => vo
 
   return (
     <div className="max-w-md mx-auto p-4">
-      <h2 className="text-2xl font-semibold mb-4">Register</h2>
+      <h2 className="text-2xl font-semibold mb-4">Prisiregistruoti</h2>
 
       <form onSubmit={handleSubmit} className="grid gap-4">
         <div className="grid gap-1">
-          <Label htmlFor="username">Username</Label>
+          <Label htmlFor="username">Slapyvardis</Label>
           <Input id="username" value={username} onChange={(e) => setUsername(e.target.value)} />
         </div>
 
         <div className="grid gap-1">
-          <Label htmlFor="email">Email</Label>
+          <Label htmlFor="email">Paštas</Label>
           <Input id="email" value={email} onChange={(e) => setEmail(e.target.value)} />
         </div>
 
         <div className="grid gap-1">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">Slaptažodis</Label>
           <Input id="password" type="password" value={password} onChange={(e) => setPasswordState(e.target.value)} />
         </div>
 
         <div>
           <Button type="submit" disabled={loading}>
-            {loading ? "Registering..." : "Register"}
+            {loading ? "Registering..." : "Prisiregistruoti"}
           </Button>
         </div>
 

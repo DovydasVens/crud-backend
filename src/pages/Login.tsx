@@ -31,22 +31,22 @@ export function Login({ onAuth }: { onAuth?: (user: any, token: string) => void 
 
   return (
     <div className="max-w-md mx-auto p-4">
-      <h2 className="text-2xl font-semibold mb-4">Login</h2>
+      <h2 className="text-2xl font-semibold mb-4">Prisijungti</h2>
 
       <form onSubmit={handleSubmit} className="grid gap-4">
         <div className="grid gap-1">
-          <Label htmlFor="emailOrUsername">Email or Username</Label>
+          <Label htmlFor="emailOrUsername">Paštas arba slapyvardis</Label>
           <Input id="emailOrUsername" value={emailOrUsername} onChange={(e) => setEmailOrUsername(e.target.value)} />
         </div>
 
         <div className="grid gap-1">
-          <Label htmlFor="password">Password</Label>
+          <Label htmlFor="password">Slaptažodis</Label>
           <Input id="password" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
 
         <div>
           <Button type="submit" disabled={loading}>
-            {loading ? "Logging in..." : "Login"}
+            {loading ? "Logging in..." : "Prisijungti"}
           </Button>
         </div>
 
